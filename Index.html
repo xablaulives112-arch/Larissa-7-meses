@@ -1,0 +1,2531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Larissa, 7 meses de nós 💙</title>
+
+  <!-- Fontes do Google: Caveat (manuscrita fofa) e Nunito (redonda e super legível) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      /* Paleta prioritária em tons de AZUL sonhador e romântico */
+      --blue-deep: #1e3a8a;
+      --blue-royal: #2563eb;
+      --blue-main: #3b82f6;
+      --blue-soft: #60a5fa;
+      --blue-sky: #bae6fd;
+      --blue-ice: #e0f2fe;
+      --blue-mist: #eff6ff;
+      --periwinkle: #c7d2fe;
+      --cream: #f8fbff;
+      --text-main: #1e293b;
+      --text-soft: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Nunito', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(135deg, #dbeafe 0%, #bae6fd 28%, #e0e7ff 58%, #f0f9ff 82%, #bfdbfe 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 16s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Elementos flutuantes lentos no fundo (corações azuis, nuvens e estrelinhas) */
+    .bg-floaters {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floater {
+      position: absolute;
+      opacity: 0.42;
+      animation: floatSlow linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes floatSlow {
+      0% { transform: translateY(108vh) translateX(0) rotate(0deg); }
+      50% { transform: translateY(50vh) translateX(18px) rotate(10deg); }
+      100% { transform: translateY(-15vh) translateX(-12px) rotate(-8deg); }
+    }
+
+    /* Barra superior estilo HUD de jogo fofo */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.75rem 0.9rem;
+      pointer-events: none;
+    }
+
+    .top-bar > * {
+      pointer-events: auto;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2px solid rgba(147, 197, 253, 0.65);
+      border-radius: 999px;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--blue-deep);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.14);
+    }
+
+    .progress-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(191, 219, 254, 0.8);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.28);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 18px;
+      background: var(--blue-royal);
+    }
+
+    .music-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid rgba(96, 165, 250, 0.55);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .music-btn:active { transform: scale(0.92); }
+    .music-btn.playing {
+      background: linear-gradient(135deg, #60a5fa, #2563eb);
+      color: #fff;
+      animation: softPulse 2s ease-in-out infinite;
+    }
+
+    /* Cronômetro estilo Show do Milhão no slide do quiz */
+    .quiz-timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #1e3a8a;
+      color: #fde047;
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      border: 2px solid #93c5fd;
+      margin-bottom: 0.55rem;
+      box-shadow: 0 4px 10px rgba(30, 58, 138, 0.22);
+    }
+
+    .quiz-timer-badge.urgent {
+      background: #dc2626;
+      color: #fff;
+      animation: softPulse 0.6s ease-in-out infinite;
+    }
+
+    /* Deck de slides em tela cheia */
+    #deck {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      z-index: 2;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4.4rem 1.1rem 5.8rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(44px) scale(0.97);
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+    }
+
+    .slide.exit-left {
+      transform: translateX(-44px) scale(0.97);
+    }
+
+    /* Cartão principal centralizado mesmo quando precisa rolar em telas pequenas */
+    .story-card {
+      margin: auto 0;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.96);
+      border-radius: 30px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.14), 0 0 0 1px rgba(147, 197, 253, 0.4);
+      width: 100%;
+      max-width: 440px;
+      padding: 1.4rem 1.25rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .level-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+      color: var(--blue-deep);
+      border: 1.5px solid #93c5fd;
+      border-radius: 999px;
+      padding: 0.22rem 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+
+    /* Botões azuis fofos com efeito bolha / jogo */
+    .btn-blue {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.98rem;
+      padding: 0.82rem 1.45rem;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 7px 18px rgba(37, 99, 235, 0.34), inset 0 2px 5px rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease;
+      user-select: none;
+    }
+
+    .btn-blue:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.42);
+    }
+
+    .btn-blue:active {
+      transform: translateY(1px) scale(0.96);
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--blue-deep);
+      border: 2px solid rgba(96, 165, 250, 0.55);
+      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.12);
+    }
+
+    .btn-soft:hover {
+      background: #eff6ff;
+    }
+
+    .btn-soft:disabled {
+      opacity: 0.38;
+      pointer-events: none;
+    }
+
+    .btn-pulse {
+      animation: softPulse 2.1s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+
+    /* Relógio ao vivo estilo site viral de namoro */
+    .live-timer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.45rem;
+      margin: 0.85rem 0 1.1rem;
+    }
+
+    .timer-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1.5px solid #93c5fd;
+      border-radius: 16px;
+      padding: 0.55rem 0.25rem;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.1);
+    }
+
+    .timer-num {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--blue-royal);
+      line-height: 1.1;
+    }
+
+    .timer-lbl {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--blue-deep);
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+
+    /* Polaroid artesanal com fita adesiva azul */
+    .polaroid-wrap {
+      position: relative;
+      display: none;
+      margin: 0.85rem auto 0.25rem;
+      width: 100%;
+      max-width: 270px;
+    }
+
+    .polaroid-wrap.revealed {
+      display: block;
+    }
+
+    .polaroid {
+      position: relative;
+      background: #ffffff;
+      padding: 11px 11px 34px;
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(30, 58, 138, 0.2), 0 2px 6px rgba(0, 0, 0, 0.06);
+      border: 1.5px solid rgba(191, 219, 254, 0.9);
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 22%;
+      border-radius: 7px;
+      display: block;
+      background: linear-gradient(135deg, #dbeafe, #bae6fd);
+    }
+
+    .polaroid-caption {
+      position: absolute;
+      bottom: 6px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Caveat', cursive;
+      font-size: 1.28rem;
+      color: var(--blue-deep);
+      line-height: 1.1;
+    }
+
+    /* Fita adesiva (washi tape) em tons de azul */
+    .washi-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 84px;
+      height: 23px;
+      border-radius: 4px;
+      background: rgba(147, 197, 253, 0.82);
+      border: 1px dashed rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.1);
+      z-index: 6;
+    }
+
+    .washi-tape.sky    { background: rgba(125, 211, 252, 0.84); transform: translateX(-50%) rotate(4deg); }
+    .washi-tape.indigo { background: rgba(165, 180, 252, 0.84); transform: translateX(-50%) rotate(-4deg); }
+    .washi-tape.royal  { background: rgba(96, 165, 250, 0.82); transform: translateX(-50%) rotate(3deg); }
+
+    /* Enfeites ao redor de cada foto */
+    .sticker {
+      position: absolute;
+      font-size: 1.55rem;
+      filter: drop-shadow(0 3px 5px rgba(30, 58, 138, 0.22));
+      z-index: 7;
+      pointer-events: none;
+    }
+    .sticker.tl { top: -14px; left: -12px; transform: rotate(-14deg); }
+    .sticker.tr { top: -14px; right: -12px; transform: rotate(14deg); }
+    .sticker.bl { bottom: -10px; left: -12px; transform: rotate(-10deg); }
+    .sticker.br { bottom: -10px; right: -12px; transform: rotate(12deg); }
+
+    /* Animações variadas de revelação */
+    .anim-drop.revealed .polaroid {
+      animation: polaroidDrop 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes polaroidDrop {
+      0% { opacity: 0; transform: translateY(-60px) rotate(-14deg) scale(0.82); }
+      65% { opacity: 1; transform: translateY(6px) rotate(3deg) scale(1.02); }
+      100% { opacity: 1; transform: translateY(0) rotate(-2.4deg) scale(1); }
+    }
+
+    .anim-drop-alt.revealed .polaroid {
+      animation: polaroidDropAlt 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes polaroidDropAlt {
+      0% { opacity: 0; transform: translateY(-60px) rotate(14deg) scale(0.82); }
+      65% { opacity: 1; transform: translateY(6px) rotate(-3deg) scale(1.02); }
+      100% { opacity: 1; transform: translateY(0) rotate(2.6deg) scale(1); }
+    }
+
+    .anim-zoom.revealed .polaroid {
+      animation: zoomSparkle 0.78s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    @keyframes zoomSparkle {
+      0% { opacity: 0; transform: scale(0.25); filter: brightness(1.3); }
+      70% { opacity: 1; transform: scale(1.05) rotate(1.5deg); filter: brightness(1.08); }
+      100% { opacity: 1; transform: scale(1) rotate(1.8deg); filter: brightness(1); }
+    }
+
+    .anim-heart.revealed .polaroid {
+      animation: heartOpen 0.88s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes heartOpen {
+      0% { opacity: 0; transform: scale(0.5); clip-path: circle(0% at 50% 50%); }
+      60% { opacity: 1; transform: scale(1.03) rotate(-1deg); clip-path: circle(75% at 50% 50%); }
+      100% { opacity: 1; transform: scale(1) rotate(-1.5deg); clip-path: circle(120% at 50% 50%); }
+    }
+
+    .anim-pop.revealed .polaroid {
+      animation: wigglePop 0.85s ease forwards;
+    }
+    @keyframes wigglePop {
+      0% { opacity: 0; transform: scale(0.4) rotate(-18deg); }
+      45% { opacity: 1; transform: scale(1.06) rotate(6deg); }
+      70% { transform: scale(0.98) rotate(-4deg); }
+      100% { opacity: 1; transform: scale(1) rotate(2deg); }
+    }
+
+    /* Tremidinha para resposta errada no quiz */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    .animate-shake { animation: shake 0.35s ease; }
+
+    /* Caixa de mini-jogo dentro do slide */
+    .game-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #e0f2fe 100%);
+      border: 2px dashed #60a5fa;
+      border-radius: 22px;
+      padding: 0.95rem 0.85rem;
+      margin-top: 0.55rem;
+    }
+
+    /* Raspadinha mágica (Slide 1) */
+    .scratch-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 7px;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .scratch-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+      transition: opacity 0.55s ease;
+    }
+
+    /* Arena das bolhas (Slide 4) */
+    .bubble-arena {
+      position: relative;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0.5rem;
+    }
+
+    .pop-bubble {
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #bae6fd 35%, #3b82f6 100%);
+      border: 2.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28), inset 0 -4px 10px rgba(30, 58, 138, 0.25);
+      font-size: 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: bobBubble 2.2s ease-in-out infinite;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+
+    .pop-bubble:nth-child(2) { animation-delay: 0.4s; }
+    .pop-bubble:nth-child(3) { animation-delay: 0.8s; }
+
+    .pop-bubble.popped {
+      transform: scale(1.45);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes bobBubble {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Céu noturno das estrelas (Slide 6) */
+    .night-sky {
+      position: relative;
+      height: 138px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #0f172a 0%, #1e3a8a 65%, #1d4ed8 100%);
+      border: 2px solid #93c5fd;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    .star-node {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(191, 219, 254, 0.75);
+      color: #e0f2fe;
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      transition: all 0.28s ease;
+      z-index: 2;
+    }
+
+    .star-node.lit {
+      background: #fef08a;
+      color: #1e3a8a;
+      border-color: #ffffff;
+      box-shadow: 0 0 22px #fde047, 0 0 8px #fff;
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    /* Botão de segurar pra destravar (Slide 9) */
+    .hold-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin: 0.45rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .hold-ring {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .hold-btn {
+      width: 86px;
+      height: 86px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #60a5fa, #2563eb);
+      border: 3px solid #fff;
+      color: #fff;
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .hold-btn.holding {
+      transform: scale(0.92);
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    }
+
+    /* Envelope interativo da carta final (Slide 10) */
+    .envelope-box {
+      position: relative;
+      width: 240px;
+      height: 158px;
+      margin: 1rem auto;
+      background: linear-gradient(180deg, #93c5fd 0%, #60a5fa 100%);
+      border-radius: 16px;
+      border: 3px solid #fff;
+      box-shadow: 0 14px 28px rgba(30, 58, 138, 0.22);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-box:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 86px;
+      background: linear-gradient(180deg, #bfdbfe 0%, #93c5fd 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.55s ease;
+      z-index: 2;
+    }
+
+    .envelope-box.opening .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope-seal {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb, #1e3a8a);
+      border: 3px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.35);
+      z-index: 3;
+      animation: softPulse 1.8s ease-in-out infinite;
+    }
+
+    /* Brilhinhos e corações ao revelar */
+    .sparkle-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-size: 1.25rem;
+      animation: sparkleFly 0.95s ease-out forwards;
+    }
+    @keyframes sparkleFly {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.6); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(35deg); }
+    }
+
+    /* Chuva suave de corações azuis e brancos */
+    #heart-rain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+    }
+
+    .rain-heart {
+      position: absolute;
+      top: -40px;
+      animation: heartFall linear forwards;
+      opacity: 0.92;
+    }
+
+    @keyframes heartFall {
+      0% { transform: translateY(-40px) rotate(0deg); opacity: 0.95; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(108vh) rotate(25deg); opacity: 0; }
+    }
+
+    /* Navegação inferior */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      padding: 0.75rem 1rem 1.05rem;
+      pointer-events: none;
+    }
+
+    .bottom-nav .btn-blue {
+      pointer-events: auto;
+      min-width: 126px;
+    }
+
+    /* Bidu pulando de alegria */
+    @keyframes biduJump {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      35% { transform: translateY(-10px) rotate(-4deg) scale(1.06); }
+      70% { transform: translateY(-4px) rotate(4deg) scale(1.03); }
+    }
+    .bidu-happy { animation: biduJump 0.45s ease; }
+
+    /* Toast discreto de conquista */
+    #toast {
+      position: fixed;
+      top: 4.1rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s ease;
+      z-index: 55;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-height: 690px) {
+      .polaroid-wrap { max-width: 222px; }
+      .story-card { padding: 1.1rem 1rem; }
+      .slide { padding: 3.9rem 0.9rem 5.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fundo com corações azuis, estrelinhas e nuvenzinhas flutuando devagar -->
+  <div class="bg-floaters" id="bg-floaters" aria-hidden="true"></div>
+
+  <!-- Chuva suave de corações -->
+  <div id="heart-rain" aria-hidden="true"></div>
+
+  <!-- Toast fofo de memória desbloqueada -->
+  <div id="toast" role="status" aria-live="polite">✨ Memória desbloqueada!</div>
+
+  <!-- Barra superior: contador de memórias do jogo + progresso + som -->
+  <header class="top-bar">
+    <div class="hud-pill" title="Memórias desbloqueadas">
+      <span>💙</span>
+      <span id="score-text">0/8</span>
+    </div>
+
+    <div class="progress-dots" id="progress-dots" aria-label="Progresso dos slides"></div>
+
+    <button
+      id="music-toggle"
+      class="music-btn"
+      type="button"
+      aria-label="Ligar ou desligar trilha sonora e efeitos"
+      title="Ligar ou desligar som"
+    >🔇</button>
+  </header>
+
+  <!-- Deck de slides em tela cheia -->
+  <main id="deck">
+
+    <!-- =========================================================
+         SLIDE 0: ABERTURA + RELÓGIO AO VIVO + BOTÃO QUE FOGE
+         ========================================================= -->
+    <section class="slide active" data-index="0">
+      <div class="story-card">
+        <span class="level-tag">🎮 Missão Especial • 23/12/2026</span>
+        <h1 class="font-hand text-5xl sm:text-6xl font-bold text-[#1e3a8a] leading-tight">
+          Larissa, 7 meses de nós
+        </h1>
+        <p class="mt-1 text-xs sm:text-sm text-[#3b82f6] font-extrabold">
+          Cada slide tem uma brincadeira pra você desbloquear ✨
+        </p>
+
+        <!-- Contador em tempo real -->
+        <div class="live-timer" aria-label="Tempo juntos">
+          <div class="timer-box">
+            <span class="timer-num" id="t-days">214</span>
+            <span class="timer-lbl">Dias</span>
+          </div>
+          <div class="timer-box">
+            <span class="timer-num" id="t-hours">00</span>
+            <span class="timer-lbl">Horas</span>
+          </div>
+          <div class="timer-box">
+            <span class="timer-num" id="t-mins">00</span>
+            <span class="timer-lbl">Min</span>
+          </div>
+          <div class="timer-box">
+            <span class="timer-num" id="t-secs">00</span>
+            <span class="timer-lbl">Seg</span>
+          </div>
+        </div>
+
+        <p class="text-sm sm:text-base text-[#334155] leading-relaxed mb-4">
+          Preparei um joguinho-álbum todinho azul pra gente comemorar nossos 7 meses. Pronta pra começar e descobrir todas as 8 memórias, amor?
+        </p>
+
+        <!-- Botão principal + botão "Não" brincalhão que foge -->
+        <div class="flex items-center justify-center gap-3 flex-wrap min-h-[60px] relative">
+          <button class="btn-blue btn-pulse" type="button" onclick="startExperience()">
+            Sim, quero brincar! 💙
+          </button>
+          <button id="runaway-start" class="btn-blue btn-soft text-sm" type="button">
+            Não 😒
+          </button>
+        </div>
+        <p class="text-[11px] font-bold text-[#3b82f6] mt-2">
+          🎧 Dica: deixe o som ligado! Ao tocar em "Sim", a música e os efeitos ligam sozinhos.
+        </p>
+        <p id="runaway-start-msg" class="text-xs font-bold text-[#2563eb] mt-1 min-h-[18px]"></p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 1: FOTO 3 — RASPADINHA MÁGICA (Desde o primeiro dia)
+         ========================================================= -->
+    <section class="slide" data-index="1">
+      <div class="story-card">
+        <span class="level-tag">✨ Fase 1 • Raspadinha Mágica</span>
+        <h2 class="font-hand text-4xl font-bold text-[#1e3a8a] mb-1">
+          Desde o primeiro dia
+        </h2>
+        <p class="text-sm text-[#334155] leading-relaxed mb-2">
+          Eu sou apaixonado por você desde o dia em que te conheci. Sem exagero nenhum: desde o começo você mexeu comigo de um jeito leve, bonito e impossível de ignorar.
+        </p>
+
+        <div class="polaroid-wrap revealed no-swipe" id="photo-1">
+          <div class="polaroid" style="transform: rotate(-1.5deg);">
+            <div class="washi-tape sky"></div>
+            <span class="sticker tl">✨</span>
+            <span class="sticker br">💙</span>
+            <div class="scratch-stage no-swipe">
+              <!-- TROQUE A FOTO 3 AQUI: close do olho, cabelo cacheado e óculos -->
+              <img
+                src="foto3.jpg"
+                alt="Close do seu olhar lindo"
+                style="object-position: center 30%;"
+                onerror="handleImgError(this, 'foto3.jpg', 'Seu olhar lindo')"
+              />
+              <canvas id="scratch-canvas"></canvas>
+            </div>
+            <div class="polaroid-caption">meu olhar favorito</div>
+          </div>
+        </div>
+
+        <button id="scratch-skip-btn" class="text-xs font-extrabold text-[#2563eb] underline mt-2 cursor-pointer bg-transparent border-0" type="button" onclick="finishScratch()">
+          Passe o dedo na foto acima (ou toque aqui pra revelar ✨)
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 2: FOTO 1 — ENCHER O CORAÇÃO DE CARINHO (Acolhimento)
+         ========================================================= -->
+    <section class="slide" data-index="2">
+      <div class="story-card">
+        <span class="level-tag">💙 Fase 2 • Carregue o Carinho</span>
+        <h2 class="font-hand text-4xl font-bold text-[#1e3a8a] mb-1">
+          Nosso acolhimento
+        </h2>
+        <p class="text-sm text-[#334155] leading-relaxed mb-2">
+          As discussões sempre levam a alguma coisa, e no nosso caso não foi diferente: elas levaram a gente pro acolhimento e pra um amor muito mais próximo, mais próprio e mais refinado.
+        </p>
+
+        <div class="game-box" id="game-2">
+          <p class="text-xs font-extrabold text-[#1e3a8a] mb-2" id="tap-hint">
+            Toque 5 vezes no coração pra encher de carinho!
+          </p>
+          <button id="tap-heart-btn" class="btn-blue text-2xl px-6 py-3 mb-3" type="button">
+            💙 <span class="text-sm font-extrabold" id="tap-count-label">0 / 5</span>
+          </button>
+          <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-[#93c5fd]">
+            <div id="tap-bar" class="h-full bg-gradient-to-r from-[#60a5fa] to-[#2563eb] transition-all duration-200" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="polaroid-wrap anim-drop" id="photo-2">
+          <div class="polaroid">
+            <div class="washi-tape"></div>
+            <span class="sticker tr">☁️</span>
+            <span class="sticker bl">💙</span>
+            <!-- TROQUE A FOTO 1 AQUI: selfie desfocada com testas encostadas e planta atrás -->
+            <img
+              src="foto1.jpg"
+              alt="Nossas testas encostadas"
+              style="object-position: center 20%;"
+              onerror="handleImgError(this, 'foto1.jpg', 'Testas encostadas')"
+            />
+            <div class="polaroid-caption">bem pertinho de você</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 3: FOTO 2 — MINI QUIZ DO CASAL (MODO SILVIO SANTOS)
+         ========================================================= -->
+    <section class="slide" data-index="3">
+      <div class="story-card">
+        <span class="level-tag">🧠 Fase 3 • Quiz do Casal</span>
+        <h2 class="font-hand text-4xl font-bold text-[#1e3a8a] mb-1">
+          Construído com cuidado
+        </h2>
+        <p class="text-sm text-[#334155] leading-relaxed mb-2">
+          Eu amo saber que o que a gente tem não caiu do céu pronto — é um amor mais trabalhado, que a gente escolhe e constrói junto, com paciência e esforço de verdade.
+        </p>
+
+        <div class="game-box" id="game-3">
+          <div id="quiz-timer-badge" class="quiz-timer-badge">
+            <span>⏱️</span>
+            <span id="quiz-timer-text">Valendo uma foto: 10s</span>
+          </div>
+          <p class="text-xs font-extrabold text-[#1e3a8a] mb-2">
+            Pergunta valendo uma foto linda: qual é o segredo da gente?
+          </p>
+          <div class="flex flex-col gap-2">
+            <button class="btn-blue btn-soft text-xs sm:text-sm py-2.5 w-full quiz-opt" type="button" data-correct="false" data-msg="Hahaha bem que ele ajuda, mas tenta outra! 🐾">
+              A) Foi o Bidu que organizou tudo 🐾
+            </button>
+            <button class="btn-blue btn-soft text-xs sm:text-sm py-2.5 w-full quiz-opt" type="button" data-correct="true">
+              B) Carinho, paciência e esforço de verdade 💙
+            </button>
+            <button class="btn-blue btn-soft text-xs sm:text-sm py-2.5 w-full quiz-opt" type="button" data-correct="false" data-msg="Quem dera fosse só sorte 😂 escolhe a certinha!">
+              C) Pura sorte no modo fácil 😂
+            </button>
+          </div>
+          <p id="quiz-feedback" class="text-xs font-extrabold text-[#2563eb] mt-2 min-h-[16px]"></p>
+        </div>
+
+        <div class="polaroid-wrap anim-zoom" id="photo-3">
+          <div class="polaroid">
+            <div class="washi-tape royal"></div>
+            <span class="sticker tl">🌸</span>
+            <span class="sticker br">✨</span>
+            <!-- TROQUE A FOTO 2 AQUI: mãos juntas com pulseirinha de florzinhas vermelhas -->
+            <img
+              src="foto2.jpg"
+              alt="Nossas mãos juntas com pulseirinha de flores"
+              style="object-position: center 75%;"
+              onerror="handleImgError(this, 'foto2.jpg', 'Mãos juntas')"
+            />
+            <div class="polaroid-caption">mão na mão, sempre</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 4: FOTO 5 — ESTOURAR BOLHAS (Brincadeiras e figurinhas)
+         ========================================================= -->
+    <section class="slide" data-index="4">
+      <div class="story-card">
+        <span class="level-tag">🫧 Fase 4 • Estoure as Figurinhas</span>
+        <h2 class="font-hand text-4xl font-bold text-[#1e3a8a] mb-1">
+          Nossas palhaçadas
+        </h2>
+        <p class="text-sm text-[#334155] leading-relaxed mb-2">
+          Nesses 7 meses não faltou risada. Eu sou muito fã das nossas brincadeiras, das suas caretas e principalmente das nossas trocas de figurinhas absurdamente engraçadas.
+        </p>
+
+        <div class="game-box" id="game-4">
+          <p class="text-xs font-extrabold text-[#1e3a8a] mb-1">
+            Estoure as 3 bolhinhas azuis pra liberar a foto! (<span id="bubble-left">3</span> restantes)
+          </p>
+          <div class="bubble-arena">
+            <button class="pop-bubble" type="button" aria-label="Estourar bolha 1">😂</button>
+            <button class="pop-bubble" type="button" aria-label="Estourar bolha 2">😜</button>
+            <button class="pop-bubble" type="button" aria-label="Estourar bolha 3">💙</button>
+          </div>
+        </div>
+
+        <div class="polaroid-wrap anim-pop" id="photo-4">
+          <div class="polaroid">
+            <div class="washi-tape indigo"></div>
+            <span class="sticker tr">🎀</span>
+            <span class="sticker bl">⭐</span>
+            <!-- TROQUE A FOTO 5 AQUI: duas fotos empilhadas, piscando e fazendo biquinho -->
+            <img
+              src="foto5.jpg"
+              alt="Nossas caretas fofas"
+              style="object-position: center center;"
+              onerror="handleImgError(this, 'foto5.jpg', 'Nossas caretas')"
+            />
+            <div class="polaroid-caption">minha dupla favorita</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 5: FOTO 6 — CONTROLE DO CINEMA EM CALL (MrBeast & Netflix)
+         ========================================================= -->
+    <section class="slide" data-index="5">
+      <div class="story-card">
+        <span class="level-tag">📺 Fase 5 • Escolha a Programação</span>
+        <h2 class="font-hand text-4xl font-bold text-[#1e3a8a] mb-1">
+          Nosso cinema em call
+        </h2>
+        <p class="text-sm text-[#334155] leading-relaxed mb-2">
+          Até quando a gente não tá no mesmo lugar, você faz o dia ficar bem melhor. Ligar pra assistir MrBeast, séries na Netflix e qualquer outra coisa com você virou um dos meus programas favoritos.
+        </p>
+
+        <div class="game-box" id="game-5">
+          <p class="text-xs font-extrabold text-[#1e3a8a] mb-2">
+            Aperte o play no que a gente vai ver hoje na call:
+          </p>
+          <div class="grid grid-cols-3 gap-2">
+            <button class="btn-blue btn-soft text-xs flex-col py-3 px-1 call-btn" type="button" data-choice="MrBeast 💸">
+              <span class="text-xl">💸</span>
+              <span>MrBeast</span>
+            </button>
+            <button class="btn-blue btn-soft text-xs flex-col py-3 px-1 call-btn" type="button" data-choice="Netflix 🍿">
+              <span class="text-xl">🍿</span>
+              <span>Netflix</span>
+            </button>
+            <button class="btn-blue btn-soft text-xs flex-col py-3 px-1 call-btn" type="button" data-choice="Call longa 📞">
+              <span class="text-xl">📞</span>
+              <span>Só call</span>
+            </button>
+          </div>
+          <p id="call-status" class="text-xs font-extrabold text-[#2563eb] mt-2 min-h-[16px]"></p>
+        </div>
+
+        <div class="polaroid-wrap anim-drop-alt" id="photo-5">
+          <div class="polaroid">
+            <div class="washi-tape sky"></div>
+            <span class="sticker tl">🍿</span>
+            <span class="sticker tr">💫</span>
+            <!-- TROQUE A FOTO 6 AQUI: selfie com luz vermelha -->
+            <img
+              src="foto6.jpg"
+              alt="Selfie com luz vermelha"
+              style="object-position: center 22%;"
+              onerror="handleImgError(this, 'foto6.jpg', 'Luz vermelha')"
+            />
+            <div class="polaroid-caption">guapíssima até na call</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 6: FOTO 4 — ACENDER CONSTELAÇÃO (Madrugadas)
+         ========================================================= -->
+    <section class="slide" data-index="6">
+      <div class="story-card">
+        <span class="level-tag">🌙 Fase 6 • Céu da Madrugada</span>
+        <h2 class="font-hand text-4xl font-bold text-[#1e3a8a] mb-1">
+          Nossas madrugadas
+        </h2>
+        <p class="text-sm text-[#334155] leading-relaxed mb-2">
+          Tem uma coisa que eu guardo com muito carinho mesmo: as nossas conversas na madrugada. É aquele momento em que o mundo fica quieto e só importa o que a gente tá dividindo.
+        </p>
+
+        <div class="game-box" id="game-6">
+          <p class="text-xs font-extrabold text-[#1e3a8a]">
+            Toque nas 3 estrelinhas pra iluminar nossa madrugada ✨
+          </p>
+          <div class="night-sky">
+            <!-- Linhas da constelação -->
+            <svg viewBox="0 0 300 138" class="absolute inset-0 w-full h-full pointer-events-none">
+              <line id="const-line-1" x1="60" y1="95" x2="150" y2="38" stroke="#93c5fd" stroke-width="2.5" stroke-dasharray="5 5" opacity="0" />
+              <line id="const-line-2" x1="150" y1="38" x2="240" y2="90" stroke="#93c5fd" stroke-width="2.5" stroke-dasharray="5 5" opacity="0" />
+            </svg>
+            <button class="star-node" style="left: 20%; top: 68%;" type="button" data-star="1">⭐</button>
+            <button class="star-node" style="left: 50%; top: 28%;" type="button" data-star="2">⭐</button>
+            <button class="star-node" style="left: 80%; top: 65%;" type="button" data-star="3">⭐</button>
+          </div>
+        </div>
+
+        <div class="polaroid-wrap anim-zoom" id="photo-6">
+          <div class="polaroid">
+            <div class="washi-tape"></div>
+            <span class="sticker tr">🌙</span>
+            <span class="sticker bl">✨</span>
+            <!-- TROQUE A FOTO 4 AQUI: deitados, de olhos fechados, com a cabeça encostada -->
+            <img
+              src="foto4.jpg"
+              alt="Deitados juntos com a cabeça encostada"
+              style="object-position: center center;"
+              onerror="handleImgError(this, 'foto4.jpg', 'Madrugadas')"
+            />
+            <div class="polaroid-caption">paz que não tem preço</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 7: FOTO 7 — ROLETA DE ELOGIOS (Quem você é e família)
+         ========================================================= -->
+    <section class="slide" data-index="7">
+      <div class="story-card">
+        <span class="level-tag">🎡 Fase 7 • Roleta da Verdade</span>
+        <h2 class="font-hand text-4xl font-bold text-[#1e3a8a] mb-1">
+          Quem você é (e seu mundo)
+        </h2>
+        <p class="text-sm text-[#334155] leading-relaxed mb-2">
+          Você é íntegra, corajosa, esperta e muito inteligente — e ainda por cima é linda, guapíssima. Tudo com você é confortável e lindo, até porque a sua família também é simplesmente perfeita.
+        </p>
+
+        <div class="game-box" id="game-7">
+          <div id="compliment-display" class="bg-white border-2 border-[#93c5fd] rounded-2xl py-2.5 px-3 mb-2.5 text-sm font-extrabold text-[#1e3a8a] min-h-[44px] flex items-center justify-center">
+            Clique pra girar e descobrir! 💙
+          </div>
+          <button id="spin-btn" class="btn-blue text-sm w-full" type="button">
+            Girar a roleta de elogios 🎡
+          </button>
+        </div>
+
+        <div class="polaroid-wrap anim-heart" id="photo-7">
+          <div class="polaroid">
+            <div class="washi-tape royal"></div>
+            <span class="sticker tl">💎</span>
+            <span class="sticker br">💙</span>
+            <!-- TROQUE A FOTO 7 AQUI: abraçados em frente ao espelho -->
+            <img
+              src="foto7.jpg"
+              alt="Abraçados em frente ao espelho"
+              style="object-position: center 22%;"
+              onerror="handleImgError(this, 'foto7.jpg', 'No espelho')"
+            />
+            <div class="polaroid-caption">meu lugar favorito</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 8: FASE BÔNUS — FAZER CARINHO NO BIDU 🐾
+         ========================================================= -->
+    <section class="slide" data-index="8">
+      <div class="story-card">
+        <span class="level-tag">🐾 Fase Bônus • Carinho no Bidu</span>
+
+        <button id="bidu-btn" type="button" class="inline-flex items-center justify-center w-28 h-28 rounded-full bg-gradient-to-br from-[#dbeafe] to-[#93c5fd] border-4 border-white shadow-lg mb-2 cursor-pointer transition-transform active:scale-95" aria-label="Fazer carinho no Bidu">
+          <!-- Ilustração fofa em SVG do Bidu com coleirinha azul -->
+          <svg viewBox="0 0 120 120" class="w-24 h-24">
+            <ellipse cx="28" cy="52" rx="14" ry="24" transform="rotate(-18 28 52)" fill="#9c6b4e" />
+            <ellipse cx="92" cy="52" rx="14" ry="24" transform="rotate(18 92 52)" fill="#9c6b4e" />
+            <circle cx="60" cy="58" r="31" fill="#d4a383" />
+            <ellipse cx="60" cy="69" rx="16" ry="11" fill="#fff5eb" />
+            <circle cx="48" cy="52" r="4.2" fill="#1e293b" />
+            <circle cx="72" cy="52" r="4.2" fill="#1e293b" />
+            <circle cx="49.5" cy="50.5" r="1.4" fill="#fff" />
+            <circle cx="73.5" cy="50.5" r="1.4" fill="#fff" />
+            <ellipse cx="60" cy="64" rx="5.5" ry="4" fill="#1e293b" />
+            <path d="M52 72 Q60 78 68 72" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            <path d="M57 74 Q60 84 64 74" fill="#fb7185" />
+            <!-- Gotinha de baba fofa -->
+            <path d="M68 75 Q71 82 68 86 Q65 82 68 75 Z" fill="#38bdf8" />
+            <!-- Coleirinha azul -->
+            <path d="M38 86 Q60 95 82 86" stroke="#2563eb" stroke-width="7" fill="none" stroke-linecap="round" />
+            <circle cx="60" cy="95" r="5" fill="#fde047" stroke="#2563eb" stroke-width="1.5" />
+          </svg>
+        </button>
+
+        <h2 class="font-hand text-4xl font-bold text-[#1e3a8a] mb-1">
+          Menção honrosa: Bidu! 🐾
+        </h2>
+        <p class="text-sm text-[#334155] leading-relaxed mb-3">
+          Claro que ele tinha que ter um slide só dele. O Bidu é muito babão, muito legal e tem uma energia ótima. Inclusive, ele foi um dos primeiros cachorros dos quais eu me aproximei na vida — então já dá pra dizer que ele conquistou um lugar especial também.
+        </p>
+
+        <div class="game-box">
+          <p class="text-xs font-extrabold text-[#1e3a8a] mb-1.5" id="bidu-speech">
+            Toque no Bidu pra fazer carinho nele! 🐶
+          </p>
+          <div class="flex items-center justify-between text-[11px] font-extrabold text-[#2563eb] mb-1 px-1">
+            <span>💧 Nível de Baba do Bidu</span>
+            <span id="bidu-pct">0%</span>
+          </div>
+          <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-[#93c5fd]">
+            <div id="bidu-bar" class="h-full bg-gradient-to-r from-[#38bdf8] to-[#2563eb] transition-all duration-200" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 9: FOTO 8 — SEGURAR PARA DESTRAVAR (Cada encontro nosso)
+         ========================================================= -->
+    <section class="slide" data-index="9">
+      <div class="story-card">
+        <span class="level-tag">🔐 Fase 8 • Cadeado do Coração</span>
+        <h2 class="font-hand text-4xl font-bold text-[#1e3a8a] mb-1">
+          Cada encontro nosso
+        </h2>
+        <p class="text-sm text-[#334155] leading-relaxed mb-2">
+          Toda vez que a gente se encontra é uma coisa linda. Tudo fica mais leve, mais engraçado e com aquele sentimento bom de que eu tô exatamente onde eu queria estar.
+        </p>
+
+        <div class="game-box no-swipe" id="game-9">
+          <p class="text-xs font-extrabold text-[#1e3a8a]" id="hold-label">
+            Segure o coração apertado pra destravar a última foto!
+          </p>
+          <div class="hold-wrap">
+            <svg class="hold-ring" viewBox="0 0 112 112">
+              <circle cx="56" cy="56" r="50" fill="none" stroke="#dbeafe" stroke-width="7" />
+              <circle id="hold-progress" cx="56" cy="56" r="50" fill="none" stroke="#2563eb" stroke-width="7" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" />
+            </svg>
+            <button id="hold-btn" class="hold-btn" type="button" aria-label="Segure para destravar">
+              🔒
+            </button>
+          </div>
+          <p class="text-[11px] font-bold text-[#3b82f6]">Mantenha o dedo pressionado por 1 segundinho 💙</p>
+        </div>
+
+        <div class="polaroid-wrap anim-drop" id="photo-8">
+          <div class="polaroid">
+            <div class="washi-tape indigo"></div>
+            <span class="sticker tl">💋</span>
+            <span class="sticker tr">💙</span>
+            <!-- TROQUE A FOTO 8 AQUI: se beijando no espelho do elevador -->
+            <img
+              src="foto8.jpg"
+              alt="Nosso beijo no espelho do elevador"
+              style="object-position: center 22%;"
+              onerror="handleImgError(this, 'foto8.jpg', 'No elevador')"
+            />
+            <div class="polaroid-caption">a gente combina demais</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 10: ENVELOPE INTERATIVO + CARTA FINAL + CONVITE
+         ========================================================= -->
+    <section class="slide" data-index="10">
+      <div class="story-card">
+        <!-- Estado 1: Envelope fechado -->
+        <div id="envelope-stage">
+          <span class="level-tag">💌 Recompensa Final</span>
+          <h2 class="font-hand text-5xl font-bold text-[#1e3a8a] leading-tight">
+            Você chegou ao fim!
+          </h2>
+          <p class="text-sm text-[#334155] mt-1">
+            Tem uma cartinha esperando por você aqui dentro. Toca no selo azul pra abrir, meu amor.
+          </p>
+
+          <div class="envelope-box" id="envelope-box" role="button" tabindex="0" aria-label="Abrir carta final">
+            <div class="envelope-flap"></div>
+            <div class="envelope-seal">💙</div>
+          </div>
+
+          <button class="btn-blue btn-pulse text-sm" type="button" onclick="openEnvelope()">
+            Abrir minha carta 💌
+          </button>
+        </div>
+
+        <!-- Estado 2: Carta aberta -->
+        <div id="letter-stage" class="hidden">
+          <div class="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#dbeafe] to-[#e0f2fe] border border-[#93c5fd] rounded-full px-3 py-1 text-xs font-extrabold text-[#1e3a8a] mb-2">
+            <span>🏆</span>
+            <span id="final-trophy-text">Memórias desbloqueadas: 0/8</span>
+          </div>
+
+          <h2 class="font-hand text-5xl font-bold text-[#1e3a8a] leading-tight mb-2">
+            Feliz 7 meses, meu amor
+          </h2>
+
+          <div class="text-left text-sm text-[#1e293b] leading-relaxed space-y-2.5 bg-[#f0f9ff] border-2 border-[#bfdbfe] rounded-2xl p-4 mb-4">
+            <p>
+              Larissa, obrigado por esses 7 meses tão lindos. Tudo o que a gente viveu — as risadas, as figurinhas, as calls, as madrugadas, as conversas difíceis que nos deixaram mais fortes e cada encontro nosso — valeu muito a pena.
+            </p>
+            <p>
+              Eu admiro demais a mulher íntegra, corajosa, esperta e inteligente que você é. Tenho muito orgulho da gente e do carinho que a gente construiu até aqui.
+            </p>
+            <p class="font-extrabold text-[#1d4ed8]">
+              Que esses sejam só os primeiros 7 meses. Bora continuar vivendo os próximos meses juntos? Eu quero seguir construindo tudo isso ao seu lado. 💙
+            </p>
+          </div>
+
+          <!-- Pergunta brincalhona final -->
+          <div id="final-invite" class="bg-[#eff6ff] border border-[#93c5fd] rounded-2xl p-3 mb-3">
+            <p class="text-xs font-extrabold text-[#1e3a8a] mb-2">
+              Aceita continuar essa história comigo nos próximos meses?
+            </p>
+            <div class="flex items-center justify-center gap-2 flex-wrap relative min-h-[48px]">
+              <button class="btn-blue text-sm py-2.5 px-5" type="button" onclick="acceptForever()">
+                Sim, óbvio! 💙
+              </button>
+              <button id="runaway-end" class="btn-blue btn-soft text-xs py-2.5 px-4" type="button">
+                Não 🙈
+              </button>
+            </div>
+            <p id="final-answer-msg" class="text-xs font-extrabold text-[#2563eb] mt-2 min-h-[16px]"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button class="btn-blue text-xs py-2 px-4" type="button" onclick="triggerHeartRain(36)">
+              Chuva de corações 💙
+            </button>
+            <button class="btn-blue btn-soft text-xs py-2 px-4" type="button" onclick="goToSlide(0)">
+              Jogar de novo ↺
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Navegação inferior -->
+  <nav class="bottom-nav" aria-label="Navegação entre slides">
+    <button id="btn-prev" class="btn-blue btn-soft" type="button" onclick="prevSlide()">
+      ← Voltar
+    </button>
+    <button id="btn-next" class="btn-blue" type="button" onclick="nextSlide()">
+      Continuar →
+    </button>
+  </nav>
+
+  <!-- =========================================================
+       ÁUDIOS MP3 (reconhece automaticamente .mp3, .mp3.mp3, .mp3.m4a
+       e também os nomes exatos dos 3 áudios já enviados no GitHub!)
+       ========================================================= -->
+  <audio id="mp3-bg" loop preload="auto" playsinline></audio>
+  <audio id="mp3-silvio" preload="auto" playsinline></audio>
+  <audio id="mp3-victory" preload="auto" playsinline></audio>
+
+  <script>
+    // =========================================================
+    // MOTOR DE ÁUDIO CONFIÁVEL (AUTO-DETECÇÃO GITHUB + MP3 + SYNTH)
+    // Funciona no Safari do iPhone, Android e computador!
+    // =========================================================
+    let audioCtx = null;
+    let isSoundOn = false;
+    let userMutedManually = false;
+    let bgDucked = false;
+
+    const mp3Bg = document.getElementById('mp3-bg');
+    const mp3Silvio = document.getElementById('mp3-silvio');
+    const mp3Victory = document.getElementById('mp3-victory');
+
+    // Lista de nomes tentados automaticamente para cada áudio (inclui extensões duplicadas do iPhone)
+    const audioTracks = {
+      bg: {
+        el: mp3Bg,
+        vol: 0.16, // Música de fundo bem baixinha pra não tirar o foco
+        idx: 0,
+        failed: false,
+        active: false,
+        candidates: [
+          'musica-fundo.mp3',
+          'musica-fundo.mp3.mp3',
+          'musica-fundo.mp3.mpeg',
+          'musica-fundo.mp3.m4a',
+          'musica-fundo.mp3.mp4',
+          encodeURIComponent('música divertida que toca baixinha no fundo.mp3'),
+          encodeURIComponent('música divertida que toca baixinha no fundo.mp3.mp3'),
+          encodeURIComponent('música divertida que toca baixinha no fundo.mp3.m4a')
+        ]
+      },
+      silvio: {
+        el: mp3Silvio,
+        vol: 0.75,
+        idx: 0,
+        failed: false,
+        active: false,
+        candidates: [
+          'silvio-10s.mp3',
+          'silvio-10s.mp3.mp3',
+          'silvio-10s.mp3.mpeg',
+          'silvio-10s.mp3.m4a',
+          'silvio-10s.mp3.mp4',
+          encodeURIComponent('EFEITO SONORO 10 SEGUNDOS SILVIO SANTOS.mp3'),
+          encodeURIComponent('EFEITO SONORO 10 SEGUNDOS SILVIO SANTOS.mp3.mp3'),
+          encodeURIComponent('[EFEITO SONORO] 10 SEGUNDOS SILVIO SANTOS.mp3')
+        ]
+      },
+      victory: {
+        el: mp3Victory,
+        vol: 0.75,
+        idx: 0,
+        failed: false,
+        active: false,
+        candidates: [
+          'vitoria.mp3',
+          'vitoria.mp3.mp3',
+          'vitoria.mp3.mpeg',
+          'vitoria.mp3.m4a',
+          'vitoria.mp3.mp4',
+          encodeURIComponent('som de vitória nas interações das últimas páginas.mp3'),
+          encodeURIComponent('som de vitória nas interações das últimas páginas.mp3.mp3'),
+          encodeURIComponent('som de vitória nas interações das últimas páginas.mp3.m4a')
+        ]
+      }
+    };
+
+    let bgLoopTimer = null;
+    let bgStepIndex = 0;
+    let silvioLoopTimer = null;
+    let silvioStepIndex = 0;
+    let duckRestoreTimer = null;
+    const musicBtn = document.getElementById('music-toggle');
+
+    function loadTrackCandidate(key) {
+      const track = audioTracks[key];
+      const url = track.candidates[track.idx];
+      if (!url) {
+        track.failed = true;
+        return false;
+      }
+      track.failed = false;
+      track.el.src = url;
+      track.el.volume = key === 'bg' && bgDucked ? 0.04 : track.vol;
+      track.el.load();
+      return true;
+    }
+
+    function advanceTrackCandidate(key, expectedIdx) {
+      const track = audioTracks[key];
+      // Evita pular duas vezes pelo mesmo arquivo que falhou
+      if (track.idx !== expectedIdx) return;
+
+      if (track.idx + 1 < track.candidates.length) {
+        track.idx++;
+        loadTrackCandidate(key);
+        if (track.active && isSoundOn) {
+          playTrackFile(key);
+        }
+      } else {
+        track.failed = true;
+        if (track.active && isSoundOn) {
+          if (key === 'bg') startSynthBgLoop();
+          else if (key === 'silvio') startSilvioSynthLoop();
+          else if (key === 'victory') playVictorySynth();
+        }
+      }
+    }
+
+    Object.keys(audioTracks).forEach((key) => {
+      const track = audioTracks[key];
+      loadTrackCandidate(key);
+      track.el.addEventListener('error', () => {
+        advanceTrackCandidate(key, track.idx);
+      });
+    });
+
+    // Detecta automaticamente os nomes exatos dos 3 áudios no seu GitHub Pages
+    async function autoDetectGitHubAudios() {
+      try {
+        let owner = 'xablaulives112-arch';
+        let repo = 'Larissa-7-meses';
+
+        if (location.hostname.endsWith('.github.io')) {
+          owner = location.hostname.replace('.github.io', '');
+          const firstSeg = location.pathname.split('/').filter(Boolean)[0];
+          if (firstSeg) repo = firstSeg;
+        }
+
+        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents`);
+        if (!res.ok) return;
+        const files = await res.json();
+        if (!Array.isArray(files)) return;
+
+        const ignoreExt = /\.(html?|jpe?g|png|heic|gif|webp|svg|md|txt|css|js|json)$/i;
+        const audioFiles = files.filter((f) => {
+          if (f.type !== 'file' || !f.name) return false;
+          const lower = f.name.toLowerCase();
+          if (lower === 'readme' || lower.startsWith('foto') || ignoreExt.test(lower)) return false;
+          return true;
+        });
+
+        const norm = (str) =>
+          str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+        const pickBest = (rules) => {
+          for (const rule of rules) {
+            const match = audioFiles.find((f) => rule(norm(f.name)));
+            if (match) return match.name;
+          }
+          return null;
+        };
+
+        const found = {
+          bg: pickBest([
+            (n) => n.includes('musica-fundo'),
+            (n) => n.includes('divertida') || n.includes('musica') || n.includes('fundo'),
+            (n) => n.includes('melo') || n.includes('mel%c3') || n.includes('amor')
+          ]),
+          silvio: pickBest([
+            (n) => n.includes('silvio-10s'),
+            (n) => n.includes('silvio') || n.includes('10 segund') || n.includes('efeito sonoro')
+          ]),
+          victory: pickBest([
+            (n) => n.includes('vitoria') && !n.includes('silvio'),
+            (n) => n.includes('victory') || n.includes('interacoes') || n.includes('estagio')
+          ])
+        };
+
+        Object.keys(found).forEach((key) => {
+          const exactName = found[key];
+          if (!exactName) return;
+
+          const track = audioTracks[key];
+          const encodedUrl = encodeURIComponent(exactName);
+          track.candidates = [encodedUrl, ...track.candidates.filter((c) => c !== encodedUrl)];
+
+          // Se o áudio ainda não estava tocando o arquivo real, carrega o nome exato do GitHub
+          const isCurrentlyPlayingReal = !track.el.paused && !track.failed;
+          if (!isCurrentlyPlayingReal) {
+            track.idx = 0;
+            loadTrackCandidate(key);
+            if (key === 'bg' && isSoundOn && track.active) {
+              clearInterval(bgLoopTimer);
+              bgLoopTimer = null;
+              playTrackFile('bg');
+            }
+          }
+        });
+      } catch (e) {
+        // Sem internet ou fora do GitHub Pages: usa a lista padrão normalmente
+      }
+    }
+    autoDetectGitHubAudios();
+
+    function playTrackFile(key) {
+      const track = audioTracks[key];
+      track.active = true;
+
+      if (track.failed) {
+        if (key === 'bg') startSynthBgLoop();
+        else if (key === 'silvio') startSilvioSynthLoop();
+        else if (key === 'victory') playVictorySynth();
+        return;
+      }
+
+      const attemptIdx = track.idx;
+      track.el.muted = false;
+      track.el.volume = key === 'bg' && bgDucked ? 0.04 : track.vol;
+      if (key !== 'bg') {
+        try { track.el.currentTime = 0; } catch (e) {}
+      }
+
+      const playPromise = track.el.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(() => {
+          if (key === 'bg') {
+            clearInterval(bgLoopTimer);
+            bgLoopTimer = null;
+          } else if (key === 'silvio') {
+            clearInterval(silvioLoopTimer);
+            silvioLoopTimer = null;
+          }
+        }).catch(() => {
+          advanceTrackCandidate(key, attemptIdx);
+        });
+      }
+    }
+
+    // Destrava os áudios secundários no Safari do iPhone no primeiro toque
+    function unlockSecondaryAudios() {
+      ['silvio', 'victory'].forEach((key) => {
+        const track = audioTracks[key];
+        if (track.el.dataset.unlocked || track.failed) return;
+        track.el.muted = true;
+        const p = track.el.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            track.el.pause();
+            try { track.el.currentTime = 0; } catch (e) {}
+            track.el.muted = false;
+            track.el.volume = track.vol;
+            track.el.dataset.unlocked = '1';
+          }).catch(() => {
+            track.el.muted = false;
+            track.el.volume = track.vol;
+          });
+        } else {
+          track.el.muted = false;
+          track.el.volume = track.vol;
+        }
+      });
+    }
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    // Sintetizador leve e limpo para tocar efeitos e reserva sem depender de internet
+    function playTone(freq, duration = 0.16, { type = 'triangle', volume = 0.12, delay = 0, slideTo = null } = {}) {
+      if (!isSoundOn) return;
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+
+      const t0 = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      if (slideTo) {
+        osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + duration);
+      }
+
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(volume, t0 + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + duration + 0.03);
+    }
+
+    function setBgDuck(duck, restoreAfterMs = 0) {
+      bgDucked = duck;
+      mp3Bg.volume = duck ? 0.04 : audioTracks.bg.vol;
+      clearTimeout(duckRestoreTimer);
+      if (duck && restoreAfterMs > 0) {
+        duckRestoreTimer = setTimeout(() => setBgDuck(false), restoreAfterMs);
+      }
+    }
+
+    // Música de fundo divertida e leve (reserva automática caso algum MP3 falhe)
+    const FUNNY_MELODY = [
+      523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 0,
+      587.33, 698.46, 880.00, 698.46, 783.99, 659.25, 523.25, 0,
+      523.25, 659.25, 783.99, 1046.5, 880.00, 783.99, 698.46, 659.25,
+      587.33, 659.25, 587.33, 493.88, 523.25, 0, 392.00, 0
+    ];
+    const FUNNY_BASS = [
+      261.63, 0, 196.00, 0, 220.00, 0, 196.00, 0,
+      174.61, 0, 220.00, 0, 196.00, 0, 261.63, 0
+    ];
+
+    function startBgMusic() {
+      stopBgMusic();
+      playTrackFile('bg');
+    }
+
+    function startSynthBgLoop() {
+      clearInterval(bgLoopTimer);
+      bgLoopTimer = setInterval(() => {
+        if (!isSoundOn) return;
+        const mel = FUNNY_MELODY[bgStepIndex % FUNNY_MELODY.length];
+        const bass = FUNNY_BASS[bgStepIndex % FUNNY_BASS.length];
+        const volScale = bgDucked ? 0.25 : 1;
+
+        if (mel > 0) {
+          playTone(mel, 0.14, { type: 'triangle', volume: 0.045 * volScale });
+        }
+        if (bass > 0) {
+          playTone(bass, 0.18, { type: 'sine', volume: 0.032 * volScale });
+        }
+        bgStepIndex++;
+      }, 215);
+    }
+
+    function stopBgMusic() {
+      audioTracks.bg.active = false;
+      clearInterval(bgLoopTimer);
+      bgLoopTimer = null;
+      try { mp3Bg.pause(); } catch (e) {}
+    }
+
+    function enableAudioSystem() {
+      ensureAudioContext();
+      isSoundOn = true;
+      userMutedManually = false;
+      musicBtn.textContent = '🔊';
+      musicBtn.classList.add('playing');
+      unlockSecondaryAudios();
+      startBgMusic();
+      if (currentSlide === 3 && !quizAnswered) {
+        playSilvioCountdown();
+      }
+    }
+
+    function disableAudioSystem() {
+      isSoundOn = false;
+      userMutedManually = true;
+      musicBtn.textContent = '🔇';
+      musicBtn.classList.remove('playing');
+      stopBgMusic();
+      stopSilvioCountdown();
+      audioTracks.victory.active = false;
+      try { mp3Victory.pause(); } catch (e) {}
+    }
+
+    musicBtn.addEventListener('click', () => {
+      if (!isSoundOn) {
+        enableAudioSystem();
+        playChime();
+        showToast('🔊 Som ligado!');
+      } else {
+        disableAudioSystem();
+        showToast('🔇 Som mutado');
+      }
+    });
+
+    // --- 1) Som de 10 segundos do Silvio Santos no Slide do Quiz ---
+    function playSilvioCountdown() {
+      if (!isSoundOn) return;
+      stopSilvioCountdown();
+      setBgDuck(true);
+      playTrackFile('silvio');
+    }
+
+    function startSilvioSynthLoop() {
+      const pattern = [196, 246.94, 293.66, 246.94, 220, 261.63, 329.63, 261.63];
+      silvioStepIndex = 0;
+      clearInterval(silvioLoopTimer);
+      silvioLoopTimer = setInterval(() => {
+        if (!isSoundOn || currentSlide !== 3 || quizAnswered) {
+          stopSilvioCountdown();
+          return;
+        }
+        const f = pattern[silvioStepIndex % pattern.length];
+        playTone(f, 0.14, { type: 'sawtooth', volume: 0.055 });
+        playTone(silvioStepIndex % 2 === 0 ? 1150 : 920, 0.04, { type: 'square', volume: 0.03 });
+        silvioStepIndex++;
+      }, 240);
+    }
+
+    function stopSilvioCountdown() {
+      audioTracks.silvio.active = false;
+      clearInterval(silvioLoopTimer);
+      silvioLoopTimer = null;
+      try { mp3Silvio.pause(); } catch (e) {}
+      setBgDuck(false);
+    }
+
+    // --- 2) Som icônico de acerto estilo Silvio Santos ("Certa Resposta!") ---
+    function playSilvioCorrectSound() {
+      if (!isSoundOn) return;
+      stopSilvioCountdown();
+      setBgDuck(true, 2200);
+
+      playTone(523.25, 0.11, { type: 'sawtooth', volume: 0.11, delay: 0.00 });
+      playTone(659.25, 0.11, { type: 'sawtooth', volume: 0.11, delay: 0.09 });
+      playTone(783.99, 0.11, { type: 'sawtooth', volume: 0.12, delay: 0.18 });
+      playTone(1046.50, 0.55, { type: 'sawtooth', volume: 0.13, delay: 0.27 });
+      playTone(1318.51, 0.55, { type: 'triangle', volume: 0.11, delay: 0.29 });
+      playTone(2093.00, 0.30, { type: 'sine', volume: 0.12, delay: 0.30 });
+      playTone(2637.02, 0.45, { type: 'sine', volume: 0.11, delay: 0.44 });
+    }
+
+    // Som engraçado pra resposta errada ("quén-quén")
+    function playQuizWrongSound() {
+      if (!isSoundOn) return;
+      playTone(311.13, 0.18, { type: 'sawtooth', volume: 0.09, delay: 0, slideTo: 293.66 });
+      playTone(277.18, 0.34, { type: 'sawtooth', volume: 0.09, delay: 0.19, slideTo: 233.08 });
+    }
+
+    // --- 3) Som da Vitória / Estágio Concluído (últimas páginas) ---
+    function playVictorySound() {
+      if (!isSoundOn) return;
+      setBgDuck(true, 3200);
+      playTrackFile('victory');
+    }
+
+    function playVictorySynth() {
+      const notes = [
+        { f: 523.25, d: 0.11, t: 0.00 },
+        { f: 659.25, d: 0.11, t: 0.10 },
+        { f: 783.99, d: 0.11, t: 0.20 },
+        { f: 1046.5, d: 0.22, t: 0.30 },
+        { f: 783.99, d: 0.12, t: 0.50 },
+        { f: 1046.5, d: 0.65, t: 0.64 }
+      ];
+      notes.forEach((n) => {
+        playTone(n.f, n.d, { type: 'triangle', volume: 0.14, delay: n.t });
+        playTone(n.f * 0.5, n.d, { type: 'sawtooth', volume: 0.06, delay: n.t });
+      });
+      playTone(1318.5, 0.65, { type: 'sine', volume: 0.09, delay: 0.65 });
+      playTone(1567.98, 0.65, { type: 'sine', volume: 0.08, delay: 0.66 });
+    }
+
+    // Micro-efeitos fofos pros outros mini-jogos
+    function playChime() {
+      if (!isSoundOn) return;
+      playTone(783.99, 0.12, { type: 'triangle', volume: 0.10, delay: 0 });
+      playTone(1046.5, 0.24, { type: 'triangle', volume: 0.11, delay: 0.09 });
+    }
+
+    function playPop(pitch = 520) {
+      if (!isSoundOn) return;
+      playTone(pitch, 0.09, { type: 'sine', volume: 0.12, slideTo: pitch * 1.65 });
+    }
+
+    function playBoing() {
+      if (!isSoundOn) return;
+      playTone(280, 0.14, { type: 'sine', volume: 0.10, slideTo: 560 });
+    }
+
+    // =========================================================
+    // CONFIGURAÇÃO DO ÁLBUM
+    // Data de início do namoro: 23/05/2026 (7 meses em 23/12/2026)
+    // =========================================================
+    const START_DATE = new Date('2026-05-23T00:00:00');
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+
+    // Controle de memórias desbloqueadas (8 fases de fotos)
+    const unlockedMemories = new Set();
+    const scoreText = document.getElementById('score-text');
+    const finalTrophyText = document.getElementById('final-trophy-text');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const dotsContainer = document.getElementById('progress-dots');
+
+    // Toast animado
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // Marca uma memória como desbloqueada e atualiza o placar no topo
+    function unlockMemory(id, label, skipChime = false) {
+      if (!unlockedMemories.has(id)) {
+        unlockedMemories.add(id);
+        scoreText.textContent = `${unlockedMemories.size}/8`;
+        finalTrophyText.textContent = unlockedMemories.size === 8
+          ? '🏆 8/8 Memórias Desbloqueadas! Nota 1000!'
+          : `💙 ${unlockedMemories.size}/8 Memórias Desbloqueadas`;
+        showToast(label || `✨ Memória ${unlockedMemories.size}/8 desbloqueada!`);
+        if (!skipChime) playChime();
+        updateDots();
+      }
+    }
+
+    // Tenta automaticamente fotoX.jpg -> fotoX.jpg.jpeg -> fotoX.jpeg antes do placeholder
+    function handleImgError(img, fileName, title) {
+      const attempt = Number(img.dataset.imgAttempt || 0);
+      if (attempt === 0 && fileName.endsWith('.jpg')) {
+        img.dataset.imgAttempt = '1';
+        img.src = fileName + '.jpeg';
+        return;
+      }
+      if (attempt === 1 && fileName.endsWith('.jpg')) {
+        img.dataset.imgAttempt = '2';
+        img.src = fileName.replace(/\.jpg$/, '.jpeg');
+        return;
+      }
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#dbeafe"/>
+              <stop offset="50%" stop-color="#bae6fd"/>
+              <stop offset="100%" stop-color="#c7d2fe"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#g)"/>
+          <text x="200" y="205" font-size="62" text-anchor="middle">💙</text>
+          <text x="200" y="268" font-family="Nunito, Arial, sans-serif" font-size="22" font-weight="800" fill="#1e3a8a" text-anchor="middle">${title}</text>
+          <text x="200" y="302" font-family="Nunito, Arial, sans-serif" font-size="15" font-weight="700" fill="#2563eb" text-anchor="middle">Arquivo: ${fileName}</text>
+          <text x="200" y="330" font-family="Nunito, Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">Salve na mesma pasta do site</text>
+        </svg>`;
+      img.onerror = null;
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    // =========================================================
+    // RELÓGIO AO VIVO (DIAS, HORAS, MINUTOS E SEGUNDOS)
+    // =========================================================
+    function updateLiveTimer() {
+      const now = new Date();
+      let diff = Math.max(0, now - START_DATE);
+      if (diff === 0) diff = 214 * 24 * 60 * 60 * 1000;
+
+      const totalSec = Math.floor(diff / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+
+      document.getElementById('t-days').textContent = days;
+      document.getElementById('t-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('t-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('t-secs').textContent = String(secs).padStart(2, '0');
+    }
+    setInterval(updateLiveTimer, 1000);
+
+    // =========================================================
+    // BOTÕES BRINCALHÕES QUE FOGEM ("Não") — SLIDE 0 E SLIDE 10
+    // =========================================================
+    function setupRunaway(btnId, msgId, lines) {
+      const btn = document.getElementById(btnId);
+      const msg = document.getElementById(msgId);
+      if (!btn) return;
+      let count = 0;
+
+      function dodge(e) {
+        if (e) e.preventDefault();
+        const dx = (Math.random() > 0.5 ? 1 : -1) * (45 + Math.random() * 55);
+        const dy = (Math.random() > 0.5 ? 1 : -1) * (20 + Math.random() * 35);
+        btn.style.transform = `translate(${dx}px, ${dy}px)`;
+        if (msg) msg.textContent = lines[count % lines.length];
+        count++;
+        playBoing();
+      }
+
+      btn.addEventListener('pointerenter', dodge);
+      btn.addEventListener('click', dodge);
+    }
+
+    setupRunaway('runaway-start', 'runaway-start-msg', [
+      'Ei! Esse botão tá proibido hoje 😂',
+      'Nem adianta tentar, amor 💙',
+      'O único caminho certo é o azul ali! ✨'
+    ]);
+
+    setupRunaway('runaway-end', 'final-answer-msg', [
+      'Opa, errou o botão! Tenta o "Sim" 💙',
+      'Esse aí foge sozinho 😂',
+      'Você sabe que a resposta certa é Sim! ✨'
+    ]);
+
+    // =========================================================
+    // FASE 1 (SLIDE 1): RASPADINHA MÁGICA COM O DEDO
+    // =========================================================
+    let scratchInitialized = false;
+    let scratchDone = false;
+    let scratchMoves = 0;
+
+    function initScratchCard() {
+      if (scratchInitialized) return;
+      const canvas = document.getElementById('scratch-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      scratchInitialized = true;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+      grad.addColorStop(0, '#93c5fd');
+      grad.addColorStop(0.5, '#60a5fa');
+      grad.addColorStop(1, '#3b82f6');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, rect.width, rect.height);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      for (let i = 0; i < 24; i++) {
+        ctx.beginPath();
+        ctx.arc(Math.random() * rect.width, Math.random() * rect.height, 4 + Math.random() * 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 18px Nunito, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✨ Raspe com o dedo ✨', rect.width / 2, rect.height / 2 - 8);
+      ctx.font = '700 13px Nunito, sans-serif';
+      ctx.fillText('pra revelar nossa memória 💙', rect.width / 2, rect.height / 2 + 16);
+
+      let scratching = false;
+
+      function scratchAt(e) {
+        if (scratchDone) return;
+        const b = canvas.getBoundingClientRect();
+        const x = e.clientX - b.left;
+        const y = e.clientY - b.top;
+
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 24, 0, Math.PI * 2);
+        ctx.fill();
+
+        scratchMoves++;
+        if (scratchMoves % 6 === 0) playPop(640 + Math.random() * 160);
+        if (scratchMoves >= 26) finishScratch();
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        scratching = true;
+        canvas.setPointerCapture(e.pointerId);
+        scratchAt(e);
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (scratching) scratchAt(e);
+      });
+      canvas.addEventListener('pointerup', () => { scratching = false; });
+      canvas.addEventListener('pointercancel', () => { scratching = false; });
+    }
+
+    function finishScratch() {
+      if (scratchDone) return;
+      scratchDone = true;
+      const canvas = document.getElementById('scratch-canvas');
+      const skipBtn = document.getElementById('scratch-skip-btn');
+      if (canvas) {
+        canvas.style.opacity = '0';
+        canvas.style.pointerEvents = 'none';
+        const r = canvas.getBoundingClientRect();
+        spawnSparkles(r.left + r.width / 2, r.top + r.height / 2, ['✨', '💙', '🩵']);
+      }
+      if (skipBtn) skipBtn.style.display = 'none';
+      unlockMemory(1, '✨ Raspadinha concluída! 1/8 liberada!');
+    }
+
+    // =========================================================
+    // FASE 2 (SLIDE 2): CARREGAR O CORAÇÃO (5 TOQUES)
+    // =========================================================
+    let tapCount = 0;
+    const tapBtn = document.getElementById('tap-heart-btn');
+    tapBtn.addEventListener('click', () => {
+      if (tapCount >= 5) return;
+      tapCount++;
+      document.getElementById('tap-count-label').textContent = `${tapCount} / 5`;
+      document.getElementById('tap-bar').style.width = `${tapCount * 20}%`;
+      playPop(440 + tapCount * 85);
+
+      const r = tapBtn.getBoundingClientRect();
+      spawnSparkles(r.left + r.width / 2, r.top + r.height / 2, ['💙', '🩵', '✨']);
+
+      if (tapCount >= 5) {
+        setTimeout(() => {
+          document.getElementById('game-2').style.display = 'none';
+          document.getElementById('photo-2').classList.add('revealed');
+          unlockMemory(2, '💙 Coração cheio! Memória liberada!');
+        }, 240);
+      }
+    });
+
+    // =========================================================
+    // FASE 3 (SLIDE 3): MINI QUIZ DO CASAL (MODO SILVIO SANTOS)
+    // =========================================================
+    let quizAnswered = false;
+    let quizCountdownInterval = null;
+
+    function startQuizShowMode() {
+      if (quizAnswered) return;
+      const badge = document.getElementById('quiz-timer-badge');
+      const timerText = document.getElementById('quiz-timer-text');
+      let secondsLeft = 10;
+
+      if (badge && timerText) {
+        badge.classList.remove('urgent');
+        timerText.textContent = `Valendo uma foto: ${secondsLeft}s`;
+      }
+
+      clearInterval(quizCountdownInterval);
+      quizCountdownInterval = setInterval(() => {
+        secondsLeft--;
+        if (secondsLeft > 0) {
+          timerText.textContent = `Valendo uma foto: ${secondsLeft}s`;
+          if (secondsLeft <= 3) badge.classList.add('urgent');
+        } else {
+          clearInterval(quizCountdownInterval);
+          badge.classList.remove('urgent');
+          timerText.textContent = 'Tempo extra liberado pra você 💙';
+          stopSilvioCountdown();
+        }
+      }, 1000);
+
+      playSilvioCountdown();
+    }
+
+    function stopQuizShowMode() {
+      clearInterval(quizCountdownInterval);
+      stopSilvioCountdown();
+    }
+
+    document.querySelectorAll('.quiz-opt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const feedback = document.getElementById('quiz-feedback');
+        if (btn.dataset.correct === 'true') {
+          quizAnswered = true;
+          stopQuizShowMode();
+          playSilvioCorrectSound();
+
+          const r = btn.getBoundingClientRect();
+          spawnSparkles(r.left + r.width / 2, r.top + r.height / 2, ['🎉', '💙', '✨', '🏆']);
+          document.getElementById('game-3').style.display = 'none';
+          document.getElementById('photo-3').classList.add('revealed');
+          unlockMemory(3, '🎉 Certa resposta! Memória liberada!', true);
+        } else {
+          playQuizWrongSound();
+          btn.classList.remove('animate-shake');
+          void btn.offsetWidth;
+          btn.classList.add('animate-shake');
+          feedback.textContent = btn.dataset.msg;
+        }
+      });
+    });
+
+    // =========================================================
+    // FASE 4 (SLIDE 4): ESTOURAR 3 BOLHAS AZUIS
+    // =========================================================
+    let bubblesLeft = 3;
+    document.querySelectorAll('.pop-bubble').forEach((b, idx) => {
+      b.addEventListener('click', () => {
+        if (b.classList.contains('popped')) return;
+        b.classList.add('popped');
+        bubblesLeft--;
+        document.getElementById('bubble-left').textContent = bubblesLeft;
+        playPop(540 + idx * 120);
+
+        const r = b.getBoundingClientRect();
+        spawnSparkles(r.left + r.width / 2, r.top + r.height / 2, ['🫧', '😂', '💙', '✨']);
+
+        if (bubblesLeft <= 0) {
+          setTimeout(() => {
+            document.getElementById('game-4').style.display = 'none';
+            document.getElementById('photo-4').classList.add('revealed');
+            unlockMemory(4, '🫧 Todas estouradas! Memória liberada!');
+          }, 300);
+        }
+      });
+    });
+
+    // =========================================================
+    // FASE 5 (SLIDE 5): CONTROLE DO CINEMA EM CALL
+    // =========================================================
+    document.querySelectorAll('.call-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const status = document.getElementById('call-status');
+        status.textContent = `Conectando call pra ver ${btn.dataset.choice}... 📡💙`;
+        playPop(620);
+        const r = btn.getBoundingClientRect();
+        spawnSparkles(r.left + r.width / 2, r.top + r.height / 2, ['🍿', '💙', '✨']);
+
+        setTimeout(() => {
+          document.getElementById('game-5').style.display = 'none';
+          document.getElementById('photo-5').classList.add('revealed');
+          unlockMemory(5, '📺 Cinema em call liberado!');
+        }, 620);
+      });
+    });
+
+    // =========================================================
+    // FASE 6 (SLIDE 6): ACENDER AS 3 ESTRELAS DA MADRUGADA
+    // =========================================================
+    const litStars = new Set();
+    const starFreqs = { '1': 523.25, '2': 659.25, '3': 783.99 };
+    document.querySelectorAll('.star-node').forEach((star) => {
+      star.addEventListener('click', () => {
+        const num = star.dataset.star;
+        if (litStars.has(num)) return;
+        litStars.add(num);
+        star.classList.add('lit');
+        playTone(starFreqs[num] || 660, 0.35, { type: 'sine', volume: 0.12 });
+
+        const r = star.getBoundingClientRect();
+        spawnSparkles(r.left + r.width / 2, r.top + r.height / 2, ['⭐', '✨', '🌙']);
+
+        if (litStars.size >= 2) document.getElementById('const-line-1').setAttribute('opacity', '0.9');
+        if (litStars.size >= 3) {
+          document.getElementById('const-line-2').setAttribute('opacity', '0.9');
+          setTimeout(() => {
+            document.getElementById('game-6').style.display = 'none';
+            document.getElementById('photo-6').classList.add('revealed');
+            unlockMemory(6, '🌙 Constelação acesa! Memória liberada!');
+          }, 520);
+        }
+      });
+    });
+
+    // =========================================================
+    // FASE 7 (SLIDE 7): ROLETA DE ELOGIOS
+    // =========================================================
+    const compliments = [
+      '💎 Mulher íntegra de verdade',
+      '🦁 Corajosa demais',
+      '🧠 Esperta e muito inteligente',
+      '😍 Linda, guapíssima!',
+      '🏡 Família simplesmente perfeita'
+    ];
+    let complimentIdx = 0;
+    let photo7Shown = false;
+
+    document.getElementById('spin-btn').addEventListener('click', (e) => {
+      const display = document.getElementById('compliment-display');
+      const r = e.currentTarget.getBoundingClientRect();
+      spawnSparkles(r.left + r.width / 2, r.top + r.height / 2, ['💙', '✨', '💎']);
+
+      let flips = 0;
+      const spinInterval = setInterval(() => {
+        display.textContent = compliments[flips % compliments.length];
+        playTone(500 + flips * 45, 0.05, { type: 'triangle', volume: 0.07 });
+        flips++;
+        if (flips > 6) {
+          clearInterval(spinInterval);
+          display.textContent = compliments[complimentIdx % compliments.length];
+          complimentIdx++;
+          e.currentTarget.textContent = 'Girar de novo pra ver outro 💙';
+
+          if (!photo7Shown) {
+            photo7Shown = true;
+            document.getElementById('photo-7').classList.add('revealed');
+            unlockMemory(7, '🎡 Elogio sorteado! Memória liberada!');
+          } else {
+            playChime();
+          }
+        }
+      }, 65);
+    });
+
+    // =========================================================
+    // FASE BÔNUS (SLIDE 8): FAZER CARINHO NO BIDU
+    // =========================================================
+    let biduPets = 0;
+    const biduBtn = document.getElementById('bidu-btn');
+    const biduBar = document.getElementById('bidu-bar');
+    const biduPct = document.getElementById('bidu-pct');
+    const biduSpeech = document.getElementById('bidu-speech');
+    const biduLines = [
+      'Au au! Gostei desse carinho! 🐾',
+      'Mais um pouquinho aí atrás da orelha! 💧',
+      'Nível de baba subindo perigosamente 😂💧',
+      'Pronto! 100% aprovado pelo Bidu! 💙🐾'
+    ];
+
+    biduBtn.addEventListener('click', () => {
+      biduPets = Math.min(4, biduPets + 1);
+      const pct = biduPets * 25;
+      biduBar.style.width = `${pct}%`;
+      biduPct.textContent = `${pct}%`;
+      biduSpeech.textContent = biduLines[biduPets - 1];
+
+      biduBtn.classList.remove('bidu-happy');
+      void biduBtn.offsetWidth;
+      biduBtn.classList.add('bidu-happy');
+
+      const r = biduBtn.getBoundingClientRect();
+      spawnSparkles(r.left + r.width / 2, r.top + r.height / 2, ['🐾', '💧', '💙']);
+      if (biduPets === 4) playVictorySound();
+      else playPop(420 + biduPets * 90);
+    });
+
+    // =========================================================
+    // FASE 8 (SLIDE 9): SEGURAR APERTADO PARA DESTRAVAR
+    // =========================================================
+    const holdBtn = document.getElementById('hold-btn');
+    const holdRing = document.getElementById('hold-progress');
+    const holdLabel = document.getElementById('hold-label');
+    let holdAnim = null;
+    let holdStart = 0;
+    let holdUnlocked = false;
+    const HOLD_DURATION = 1050;
+
+    function startHold(e) {
+      if (holdUnlocked) return;
+      if (e) e.preventDefault();
+      holdBtn.classList.add('holding');
+      holdStart = performance.now();
+      holdLabel.textContent = 'Segura firme... quase destravando! 💙';
+      playTone(330, 0.9, { type: 'sine', volume: 0.06, slideTo: 660 });
+
+      function step(now) {
+        const progress = Math.min(1, (now - holdStart) / HOLD_DURATION);
+        holdRing.style.strokeDashoffset = String(314 * (1 - progress));
+        if (progress >= 1) {
+          holdUnlocked = true;
+          holdBtn.textContent = '🔓';
+          playVictorySound();
+          const r = holdBtn.getBoundingClientRect();
+          spawnSparkles(r.left + r.width / 2, r.top + r.height / 2, ['🔓', '💙', '✨', '💋']);
+          setTimeout(() => {
+            document.getElementById('game-9').style.display = 'none';
+            document.getElementById('photo-8').classList.add('revealed');
+            unlockMemory(8, '🔓 Última memória destravada!', true);
+          }, 260);
+        } else {
+          holdAnim = requestAnimationFrame(step);
+        }
+      }
+      cancelAnimationFrame(holdAnim);
+      holdAnim = requestAnimationFrame(step);
+    }
+
+    function cancelHold() {
+      if (holdUnlocked) return;
+      cancelAnimationFrame(holdAnim);
+      holdBtn.classList.remove('holding');
+      holdRing.style.strokeDashoffset = '314';
+      holdLabel.textContent = 'Segure o coração apertado pra destravar a última foto!';
+    }
+
+    holdBtn.addEventListener('pointerdown', startHold);
+    holdBtn.addEventListener('pointerup', cancelHold);
+    holdBtn.addEventListener('pointerleave', cancelHold);
+    holdBtn.addEventListener('pointercancel', cancelHold);
+
+    // =========================================================
+    // SLIDE 10: ENVELOPE INTERATIVO + CHUVA DE CORAÇÕES AZUIS
+    // =========================================================
+    const envelopeBox = document.getElementById('envelope-box');
+    envelopeBox.addEventListener('click', openEnvelope);
+
+    function openEnvelope() {
+      envelopeBox.classList.add('opening');
+      const r = envelopeBox.getBoundingClientRect();
+      spawnSparkles(r.left + r.width / 2, r.top + r.height / 2, ['💙', '💌', '✨', '🩵']);
+      playVictorySound();
+
+      setTimeout(() => {
+        document.getElementById('envelope-stage').classList.add('hidden');
+        document.getElementById('letter-stage').classList.remove('hidden');
+        triggerHeartRain(45);
+      }, 480);
+    }
+
+    function acceptForever() {
+      document.getElementById('final-answer-msg').textContent = 'Sabia! Te amo demais, Larissa! Que venham muitos meses juntos 💙✨';
+      document.getElementById('runaway-end').style.display = 'none';
+      triggerHeartRain(55);
+      playVictorySound();
+    }
+
+    // =========================================================
+    // NAVEGAÇÃO ENTRE SLIDES + BOLINHAS + SWIPE
+    // =========================================================
+    function buildDots() {
+      dotsContainer.innerHTML = '';
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'dot' + (i === currentSlide ? ' active' : '');
+        dot.setAttribute('aria-label', `Ir para o slide ${i + 1}`);
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsContainer.appendChild(dot);
+      }
+    }
+
+    function updateDots() {
+      Array.from(dotsContainer.children).forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentSlide);
+      });
+    }
+
+    function updateUI() {
+      slides.forEach((slide, idx) => {
+        slide.classList.remove('active', 'exit-left');
+        if (idx === currentSlide) {
+          slide.classList.add('active');
+          slide.scrollTop = 0;
+        } else if (idx < currentSlide) {
+          slide.classList.add('exit-left');
+        }
+      });
+
+      updateDots();
+      btnPrev.disabled = currentSlide === 0;
+
+      if (currentSlide === totalSlides - 1) {
+        btnNext.style.display = 'none';
+      } else {
+        btnNext.style.display = 'inline-flex';
+        btnNext.textContent = currentSlide === 0 ? 'Começar →' : 'Continuar →';
+      }
+
+      if (currentSlide === 1 && !scratchInitialized) {
+        setTimeout(initScratchCard, 120);
+      }
+
+      if (currentSlide === 3 && !quizAnswered) {
+        startQuizShowMode();
+      } else {
+        stopQuizShowMode();
+      }
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides || index === currentSlide) return;
+      currentSlide = index;
+      updateUI();
+    }
+
+    function startExperience() {
+      if (!userMutedManually && !isSoundOn) {
+        enableAudioSystem();
+      }
+      playChime();
+      goToSlide(1);
+    }
+
+    function nextSlide() {
+      if (currentSlide === 0 && !userMutedManually && !isSoundOn) enableAudioSystem();
+      if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
+    }
+    function prevSlide() { if (currentSlide > 0) goToSlide(currentSlide - 1); }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    let touchStartX = 0, touchStartY = 0, swipeBlocked = false;
+    const deck = document.getElementById('deck');
+
+    deck.addEventListener('touchstart', (e) => {
+      swipeBlocked = Boolean(e.target.closest('.no-swipe'));
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+
+    deck.addEventListener('touchend', (e) => {
+      if (swipeBlocked) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    function spawnSparkles(x, y, symbols = ['✨', '💙', '🩵', '⭐', '💎']) {
+      for (let i = 0; i < 12; i++) {
+        const el = document.createElement('span');
+        el.className = 'sparkle-burst';
+        el.textContent = symbols[i % symbols.length];
+        const angle = (Math.PI * 2 * i) / 12 + (Math.random() * 0.35);
+        const dist = 50 + Math.random() * 68;
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1000);
+      }
+    }
+
+    function buildBackgroundFloaters() {
+      const container = document.getElementById('bg-floaters');
+      const items = ['💙', '✨', '☁️', '🩵', '⭐', '🫧', '☁️', '🤍'];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement('span');
+        el.className = 'floater';
+        el.textContent = items[i % items.length];
+        el.style.left = `${Math.random() * 96}%`;
+        el.style.fontSize = `${1.1 + Math.random() * 1.35}rem`;
+        const duration = 18 + Math.random() * 18;
+        el.style.animationDuration = `${duration}s`;
+        el.style.animationDelay = `${-Math.random() * duration}s`;
+        container.appendChild(el);
+      }
+    }
+
+    function triggerHeartRain(amount = 34) {
+      const container = document.getElementById('heart-rain');
+      const hearts = ['💙', '🩵', '🤍', '✨', '💎', '🫧'];
+      for (let i = 0; i < amount; i++) {
+        setTimeout(() => {
+          const h = document.createElement('span');
+          h.className = 'rain-heart';
+          h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+          h.style.left = `${Math.random() * 96}%`;
+          h.style.fontSize = `${1 + Math.random() * 1.35}rem`;
+          const dur = 3.2 + Math.random() * 2.6;
+          h.style.animationDuration = `${dur}s`;
+          container.appendChild(h);
+          setTimeout(() => h.remove(), dur * 1000 + 200);
+        }, i * 95);
+      }
+    }
+
+    updateLiveTimer();
+    buildDots();
+    buildBackgroundFloaters();
+    updateUI();
+  </script>
+</body>
+</html>
